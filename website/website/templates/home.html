@@ -1,0 +1,41 @@
+<!-- website/templates/home.html -->
+{% extends "main.html" %} {% block title %}Home{% endblock %}
+{% block content %}
+
+<style>
+
+
+</style>
+
+<div class="main-container">
+    <div id="black-bg">
+        <h1 id="intro-text"></h1>
+        {% if user.is_authenticated %}
+            {{ user.username }}
+        {% else %}
+            Welcome
+        {% endif %}
+    </div>
+</div>
+
+<!-- JavaScript script -->
+<script>
+    // Define JavaScript variables using Flask template syntax
+    // {% if user.is_authenticated %}
+    //     var textVar = "Welcome again," + " " + "{{ user.first_name }}!";
+    // {% else %}
+    //     var textVar = "Welcome to our store!";
+    // {% endif %}
+
+    // Example usage of JavaScript variables
+    document.addEventListener('DOMContentLoaded', function () {
+        {% if user.is_authenticated %}
+        let introTextH1 = document.getElementById('intro-text');
+        for (let i = 0; i < textVar.length; i++) {
+            introTextH1.innerHTML += `<span class="intro-text">${textVar[i]}</span>`;
+        }
+        {% endif %}
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Kod źródłowy{% endblock %}
+
+{% block content %}
+
+<video class="background" autoplay loop muted>
+    <source src="fale.mp4" type="video/mp4">
+</video>
+
+<div class="rectangle-1" id="Rectangle_1"></div>
+<div class="rectangle-2" id="Rectangle_2"></div>
+<div class="rectangle-overlay" id="Overlay"></div>
+
+<div class="loader-container">
+    <div class="loader"></div>
+    <div class="text-1">AUTHORIZATION IN PROGRESS</div>
+</div>
+
+<div class="text-2" id="Authorization_text">AUTHORIZATION SUCCESSFUL</div>
+<div class="text-3" id="Error_text">ERROR</div>
+
+<script>
+document.addEventListener('keydown', function(event) {
+    if (event.key === '1' || event.key === '2' || event.key === '3') {
+        var Rectangle_2 = document.getElementById('Rectangle_2');
+        Rectangle_2.style.display = 'block';
+        var Rectangle_1 = document.getElementById('Rectangle_1');
+        Rectangle_1.style.opacity = 0;
+        var loaderContainer = document.querySelector('.loader-container');
+        loaderContainer.style.opacity = 0;
+
+        var textElement = document.querySelector('.text-1');
+        textElement.style.opacity = 1;
+        var Authorization_text = document.getElementById('Authorization_text');
+        var Error_text = document.getElementById('Error_text');
+
+        var nakladka = document.getElementById('Overlay');
+        nakladka.style.display = 'block';
+
+        if (event.key === '1') {
+            Authorization_text.textContent = 'AUTHORIZATION SUCCESSFUL';
+            Authorization_text.style.opacity = 1;
+            Authorization_text.style.color = '#00ff22'
+            Error_text.style.opacity = 0;
+
+            nakladka.style.backgroundColor="rgba(0, 255, 0, 0.3)"
+
+            Rectangle_2.style.width = '75%'
+            Rectangle_2.style.height = '400px'
+            Rectangle_2.style.backgroundColor = 'rgba(7, 37, 9, 0.9)'
+            Rectangle_2.style.border = '2px solid #00ff22c1'
+        } else if (event.key === '2') {
+            Authorization_text.textContent = 'AUTHORIZATION UNSUCCESSFUL';
+            Authorization_text.style.opacity = 1;
+            Authorization_text.style.color = '#ff0000'
+            Error_text.style.opacity = 0;
+
+            nakladka.style.backgroundColor="rgba(255, 0, 0, 0.3)"
+
+            Rectangle_2.style.width = '75%'
+            Rectangle_2.style.height = '400px'
+            Rectangle_2.style.backgroundColor = 'rgba(50, 13, 13, 0.9)'
+            Rectangle_2.style.border = '2px solid #ff0000c1'
+        } else if (event.key === '3') {
+            Error_text.style.opacity = 1;
+            Authorization_text.style.opacity = 0;
+
+            nakladka.style.backgroundColor="rgba(255, 0, 0, 0.3)"
+
+            Rectangle_2.style.width = '50%'
+            Rectangle_2.style.height = '200px'
+            Rectangle_2.style.backgroundColor = 'rgba(50, 13, 13, 0.9)'
+            Rectangle_2.style.border = '2px solid #ff0000c1'
+        }
+    }
+});
+
+const ws = new WebSocket('ws://192.168.9.223:8000');
+
+    ws.onopen = function() {
+        console.log('WebSocket connection established');
+        ws.send(JSON.stringify({login:"{{user.username}}"}));
+    };
+
+    ws.onmessage = function(event) {
+        console.log('New message: ', event.data);
+        if (event.data == '1' || event.data == '2' || event.data == '3'){
+            var Rectangle_2 = document.getElementById('Rectangle_2');
+            Rectangle_2.style.display = 'block';
+            var Rectangle_1 = document.getElementById('Rectangle_1');
+            Rectangle_1.style.opacity = 0;
+            var loaderContainer = document.querySelector('.loader-container');
+            loaderContainer.style.opacity = 0;
+
+            var textElement = document.querySelector('.text-1');
+            textElement.style.opacity = 1;
+            var Authorization_text = document.getElementById('Authorization_text');
+            var Error_text = document.getElementById('Error_text');
+
+            var nakladka = document.getElementById('Overlay');
+            nakladka.style.display = 'block';
+
+            if (event.data === '1') {
+                Authorization_text.textContent = 'AUTHORIZATION SUCCESSFUL';
+                Authorization_text.style.opacity = 1;
+                Authorization_text.style.color = '#00ff22'
+                Error_text.style.opacity = 0;
+
+                nakladka.style.backgroundColor="rgba(0, 255, 0, 0.3)"
+
+                Rectangle_2.style.width = '75%'
+                Rectangle_2.style.height = '400px'
+                Rectangle_2.style.backgroundColor = 'rgba(7, 37, 9, 0.9)'
+                Rectangle_2.style.border = '2px solid #00ff22c1'
+            } else if (event.data === '2') {
+                Authorization_text.textContent = 'AUTHORIZATION UNSUCCESSFUL';
+                Authorization_text.style.opacity = 1;
+                Authorization_text.style.color = '#ff0000'
+                Error_text.style.opacity = 0;
+
+                nakladka.style.backgroundColor="rgba(255, 0, 0, 0.3)"
+
+                Rectangle_2.style.width = '75%'
+                Rectangle_2.style.height = '400px'
+                Rectangle_2.style.backgroundColor = 'rgba(50, 13, 13, 0.9)'
+                Rectangle_2.style.border = '2px solid #ff0000c1'
+            } else if (event.data === '3') {
+                Error_text.style.opacity = 1;
+                Authorization_text.style.opacity = 0;
+
+                nakladka.style.backgroundColor="rgba(255, 0, 0, 0.3)"
+
+                Rectangle_2.style.width = '50%'
+                Rectangle_2.style.height = '200px'
+                Rectangle_2.style.backgroundColor = 'rgba(50, 13, 13, 0.9)'
+                Rectangle_2.style.border = '2px solid #ff0000c1'
+            }
+        }
+    };
+
+    ws.onerror = function(error) {
+        console.log('WebSocket Error: ' + error);
+    };
+
+    ws.onclose = function() {
+        console.log('WebSocket connection closed');
+    };
+</script>
+
+{% endblock %}

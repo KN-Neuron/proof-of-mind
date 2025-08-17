@@ -1,0 +1,129 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+.background {
+    min-height: 100%;
+    min-width: 1024px;
+    width: 100%;
+    height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -3;
+    background-image: url('background.gif');
+    background-size: cover;
+}
+
+.loader-container {
+    position: relative; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    z-index: 1;
+}
+
+.loader {
+    width: 50px;
+    --b: 8px; 
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 1px;
+    background: conic-gradient(#0000 10%,#00bfff) content-box;
+    -webkit-mask:
+      repeating-conic-gradient(#0000 0deg,#000 1deg 20deg,#0000 21deg 36deg),
+      radial-gradient(farthest-side,#0000 calc(100% - var(--b) - 1px),#000 calc(100% - var(--b)));
+    -webkit-mask-composite: destination-in;
+            mask-composite: intersect;
+    animation:l4 1s infinite steps(10);
+    z-index: 2;
+}
+@keyframes l4 {
+    to {
+        transform: rotate(1turn);
+    }
+}
+@font-face {
+    font-family: "GoodTimes";
+    src: url('goodtimes.otf') format('opentype'); 
+}
+
+.text-1 {
+    font-size: 18px;
+    font-family: "GoodTimes", Arial, sans-serif; 
+    font-weight: bold;
+    color: #00bfff; 
+    margin-top: 20px;
+    z-index: 3; 
+    opacity: 1; 
+    transition: opacity 0.3s ease;
+}
+
+.rectangle-1 {
+    position: absolute;
+    top: 51%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50%;
+    height: 150px;
+    background-color: rgba(7, 11, 37, 0.9); 
+    border: 2px solid #1e00ffc1; 
+    z-index: 0;
+    opacity: 1; 
+    transition: opacity 0.3s ease; 
+}
+
+.rectangle-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    height: 400px;
+    background-color: rgba(7, 11, 37, 0.9); 
+    border: 2px solid #1e00ffc1; 
+    z-index: -1; 
+    display: none;
+}
+
+.rectangle-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 255, 0, 0.729); /* Przezroczysty biały kolor */
+    z-index: -2;
+    display: none;
+}
+
+.text-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    font-family: "GoodTimes", Arial, sans-serif; 
+    font-weight: bold;
+    color: #00bfff; 
+    z-index: 4; 
+    opacity: 0;
+    transition: opacity 0.3s ease; 
+    text-align: center; 
+}
+
+.text-3 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 60px;
+    font-family: "GoodTimes", Arial, sans-serif; 
+    font-weight: bold;
+    color: #ff0000; 
+    z-index: 4; 
+    opacity: 0;
+    transition: opacity 0.3s ease; 
+}
